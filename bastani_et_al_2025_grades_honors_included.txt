@@ -1,8 +1,11 @@
 |treatment | test| mean_grade|
 |:---------|----:|----------:|
+|augmented |    1|         NA|
 |augmented |    2|      0.675|
 |augmented |    3|      0.351|
+|control   |    1|         NA|
 |control   |    2|      0.316|
 |control   |    3|      0.348|
+|vanilla   |    1|         NA|
 |vanilla   |    2|      0.495|
 |vanilla   |    3|      0.338|

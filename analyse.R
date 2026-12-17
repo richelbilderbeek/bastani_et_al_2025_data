@@ -28,19 +28,19 @@ check_data <- function() {
 }
 testthat::expect_no_error(check_data())
 
-get_grades_wide <- function(exclude_honors = FALSE) {
-
-  grades_wide <- get_raw_data() |> dplyr::select(`Treatment arm`, Part2Tot, Part3Tot, Honors)
-  names(grades_wide) <- c("treatment", "grade_2", "grade_3", "honors")
+get_grades_wide <- function(exclude_honors = TRUE) {
+  grades_wide <- get_raw_data() |> dplyr::select(`Treatment arm`, gpa_prev, Part2Tot, Part3Tot, Honors)
+  names(grades_wide) <- c("treatment", "grade_1", "grade_2", "grade_3", "honors")
 
   if (exclude_honors) grades_wide <- grades_wide |> dplyr::filter(honors == 0)
 
-  grades_wide |> dplyr::select(treatment, grade_2, grade_3)
+  grades_wide |> dplyr::select(treatment, grade_1, grade_2, grade_3)
 }
 testthat::expect_no_error(get_grades_wide())
+testthat::expect_no_error(get_grades_wide(exclude_honors = FALSE))
 testthat::expect_no_error(get_grades_wide(exclude_honors = TRUE))
 
-get_grades_tidy <- function(exclude_honors = FALSE) {
+get_grades_tidy <- function(exclude_honors = TRUE) {
   grades_wide <- get_grades_wide(exclude_honors = exclude_honors)
   grades <- grades_wide |> tidyr::pivot_longer(!treatment)
   names(grades) <- c("treatment", "test", "grade")
@@ -49,6 +49,7 @@ get_grades_tidy <- function(exclude_honors = FALSE) {
 }
 testthat::expect_no_error(get_grades_tidy())
 testthat::expect_no_error(get_grades_tidy(exclude_honors = TRUE))
+testthat::expect_no_error(get_grades_tidy(exclude_honors = FALSE))
 
 ggplot2::ggplot(
   get_grades_tidy(),
@@ -56,8 +57,11 @@ ggplot2::ggplot(
 ) + ggplot2::geom_violin(adjust = 1.0) +
   ggplot2::geom_boxplot(width = 0.1) +
   ggplot2::facet_grid(. ~ test) +
+  ggplot2::scale_y_continuous(limits = c(0, 1.2)) +
   ggplot2::stat_summary(
-    ggplot2::aes(label = round(ggplot2::after_stat(y), 3)),
+    ggplot2::aes(
+      label = round(ggplot2::after_stat(y), 3),
+    ),
     fun = mean,
     geom = "label",
     vjust = -2
@@ -70,6 +74,7 @@ ggplot2::ggplot(
 ) + ggplot2::geom_violin(adjust = 1.0) +
   ggplot2::geom_boxplot(width = 0.1) +
   ggplot2::facet_grid(. ~ test) +
+  ggplot2::scale_y_continuous(limits = c(0, 1.2)) +
   ggplot2::stat_summary(
     ggplot2::aes(label = round(ggplot2::after_stat(y), 3)),
     fun = mean,
