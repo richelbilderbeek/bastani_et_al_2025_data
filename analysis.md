@@ -5,8 +5,8 @@ as run by [`analysis.R`](analysis.R).
 
 ## Grades
 
-In the paper, test 2 ('the practice') is where the treatment is active,
-where test 3 ('the exam') is without any difference.
+At first glance, test 2 ('the practice') is where the treatment has an effect,
+whereas test 3 ('the exam') seems to show no difference.
 
 The paper claims:
 
@@ -17,8 +17,7 @@ The paper claims:
 
 This 17% comes from a regression.
 
-But taking a direct look at the grades,
-it seems to tell a different story:
+Taking a direct look at the grades, the exam scores look similar:
 
 ![Grades](bastani_et_al_2025_grades.svg)
 
@@ -31,10 +30,11 @@ it seems to tell a different story:
 |vanilla   |    2|      0.474|
 |vanilla   |    3|      0.287|
 
-![Grades](bastani_et_al_2025_grades.svg)
-
-However, that story is **false**.
-
+However, the raw grades point in the same direction as the paper:
+the GPT Base ('vanilla') students score 11% lower on the exam
+than the control students (0.287 versus 0.321).
+This difference is too noisy to be statistically significant:
+exam scores vary a lot between students and between classes.
 
 The main regression comes from
 [`main_regressions/main_analysis.R`](main_regressions/main_analysis.R):
@@ -44,12 +44,36 @@ reg3 <- lm(Part3Tot ~ GPTBase + GPTTutor + gpa_prev +
              teacher + Session + Grader + Year, data = df)
 ```
 
-This regression is **correct**: it makes sense to add the previous
-exam scores (`gpa_prev`), as it helps to 'direct' the data.
-Also , 6 teachers taught only GPT Base students
-and 1 teacher taught only control students (note: those are the ones
-that got the highest mean exam score!). Grades differ between
-sessions. Graders give different grades. Years have different grades.
+This regression is a standard and reasonable model:
 
-So, even though the 'there is no effect' story **looks** plausibable,
-it is **false**.
+- Previous grades (`gpa_prev`) strongly predict the exam score.
+  Adding them removes much of the noise
+  (R² goes from 0.15 to 0.39 and the standard error roughly halves),
+  which makes the effect statistically significant.
+  The size of the estimate barely changes.
+- Grades differ between teachers, sessions, graders and years,
+  and these are not evenly spread over the treatment arms.
+  Controlling for them changes the estimate from about -11% to about -19%.
+
+Note that the 17% depends on these choices of controls:
+
+| Model | GPT Base versus control | p |
+|---|---|---|
+| Raw averages | -10.6% | 0.31 |
+| + previous grades | -7.5% | 0.43 |
+| + teacher/session/grader/year | -18.8% | 0.15 |
+| + both (paper) | -16.8% | 0.015 |
+
+Also, 6 teachers taught only GPT Base students
+and 1 teacher taught only control students
+(the one with the highest mean exam score).
+Because the regression controls for teacher,
+these teachers do not contribute to the comparison between the arms.
+The 17% therefore rests on comparisons within the teachers who
+taught both GPT Base and control students,
+leaving out about half of the GPT Base students.
+
+So, the 'there is no effect' story looks plausible, but is not supported:
+the raw grades show a smaller, non-significant drop in the same direction,
+and the regression, which removes much of the noise,
+finds a significant drop of 17%.
