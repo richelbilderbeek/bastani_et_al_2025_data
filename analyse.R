@@ -51,12 +51,18 @@ testthat::expect_no_error(get_grades_tidy())
 testthat::expect_no_error(get_grades_tidy(exclude_honors = TRUE))
 testthat::expect_no_error(get_grades_tidy(exclude_honors = FALSE))
 
+test_labels <- c(
+  "1" = "Pre-grades",
+  "2" = "Practice grades",
+  "3" = "Exam grades"
+)
+
 ggplot2::ggplot(
   get_grades_tidy(),
   ggplot2::aes(x = treatment, y = grade)
 ) + ggplot2::geom_violin(adjust = 1.0) +
   ggplot2::geom_boxplot(width = 0.1) +
-  ggplot2::facet_grid(. ~ test) +
+  ggplot2::facet_grid(. ~ test, labeller = ggplot2::as_labeller(test_labels)) +
   ggplot2::scale_y_continuous(limits = c(0, 1.2)) +
   ggplot2::stat_summary(
     ggplot2::aes(
@@ -73,7 +79,7 @@ ggplot2::ggplot(
   ggplot2::aes(x = treatment, y = grade)
 ) + ggplot2::geom_violin(adjust = 1.0) +
   ggplot2::geom_boxplot(width = 0.1) +
-  ggplot2::facet_grid(. ~ test) +
+  ggplot2::facet_grid(. ~ test, labeller = ggplot2::as_labeller(test_labels)) +
   ggplot2::scale_y_continuous(limits = c(0, 1.2)) +
   ggplot2::stat_summary(
     ggplot2::aes(label = round(ggplot2::after_stat(y), 3)),
