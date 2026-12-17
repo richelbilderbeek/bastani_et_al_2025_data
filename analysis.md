@@ -17,7 +17,8 @@ The paper claims:
 
 Where does this 17% come from?
 
-When I take a look at the grades, I find no differences for test 3:
+When I take a look at the grades (inclding honors),
+I find no differences for test 3:
 
 |treatment | test| mean_grade|
 |:---------|----:|----------:|
@@ -29,5 +30,18 @@ When I take a look at the grades, I find no differences for test 3:
 |vanilla   |    3|      0.338|
 
 ![Grades](bastani_et_al_2025_grades.svg)
+
+When I remove the honors,
+the difference still looks small to me:
+
+|treatment | test| mean_grade|
+|:---------|----:|----------:|
+|augmented |    2|      0.669|
+|augmented |    3|      0.315|
+|control   |    2|      0.284|
+|control   |    3|      0.321|
+|vanilla   |    2|      0.474|
+|vanilla   |    3|      0.287|
+
 
 ![Grades, exluding honors](bastani_et_al_2025_grades_honors_excluded.svg)
