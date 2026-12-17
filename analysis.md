@@ -15,24 +15,11 @@ The paper claims:
 > this negative effect is essentially eradicated in the GPT Tutor arm,
 > though we still do not observe a positive effect.
 
-Where does this 17% come from?
-
-When I take a look at the grades (inclding honors),
-I find no differences for test 3:
-
-|treatment | test| mean_grade|
-|:---------|----:|----------:|
-|augmented |    2|      0.675|
-|augmented |    3|      0.351|
-|control   |    2|      0.316|
-|control   |    3|      0.348|
-|vanilla   |    2|      0.495|
-|vanilla   |    3|      0.338|
+This 17% comes from a regression.
+But taking a direct look at the grades,
+it seems to tell a different story:
 
 ![Grades](bastani_et_al_2025_grades.svg)
-
-When I remove the honors,
-the difference still looks small to me:
 
 |treatment | test| mean_grade|
 |:---------|----:|----------:|
@@ -43,5 +30,5 @@ the difference still looks small to me:
 |vanilla   |    2|      0.474|
 |vanilla   |    3|      0.287|
 
+![Grades](bastani_et_al_2025_grades.svg)
 
-![Grades, exluding honors](bastani_et_al_2025_grades_honors_excluded.svg)
