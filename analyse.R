@@ -1,5 +1,5 @@
 #!/bin/env Rscript
-
+setwd("/home/richel/GitHubs/bastani_et_al_2025_data")
 # Analyses data from https://github.com/obastani/GenAICanHarmLearning
 
 get_raw_data <- function(
@@ -62,11 +62,10 @@ ggplot2::ggplot(
     geom = "label",
     vjust = -2
   )
-
-ggplot2::ggsave("bastani_et_al_2025_grades.svg", width = 7)
+ggplot2::ggsave("bastani_et_al_2025_grades.svg")
 
 ggplot2::ggplot(
-  get_grades_tidy(exclude_honors = TRUE),
+  get_grades_tidy(exclude_honors = FALSE),
   ggplot2::aes(x = treatment, y = grade)
 ) + ggplot2::geom_violin(adjust = 1.0) +
   ggplot2::geom_boxplot(width = 0.1) +
@@ -77,12 +76,19 @@ ggplot2::ggplot(
     geom = "label",
     vjust = -2
   ) + ggplot2::labs(
-    caption = "Honors excluded"
+    caption = "Honors included"
   )
-ggplot2::ggsave("bastani_et_al_2025_grades_honors_excluded.svg")
+
+ggplot2::ggsave("bastani_et_al_2025_grades_honors_included.svg", width = 7)
 
 summarized_grades <- get_grades_tidy() |>
   dplyr::group_by(treatment, test) |>
   dplyr::summarise(mean_grade = mean(grade))
 
-readr::write_lines(knitr::kable(summarized_grades, digits = 3), "bastani_et_al_2025_grades.txt")
+readr::write_lines(knitr::kable(summarized_grades, digits = 3), "bastani_et_al_2025_grades_honors.txt")
+
+summarized_grades <- get_grades_tidy(exclude_honors = FALSE) |>
+  dplyr::group_by(treatment, test) |>
+  dplyr::summarise(mean_grade = mean(grade))
+
+readr::write_lines(knitr::kable(summarized_grades, digits = 3), "bastani_et_al_2025_grades_honors_included.txt")
